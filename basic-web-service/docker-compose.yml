@@ -1,0 +1,10 @@
+services:
+  basic-web:
+    image: 'nginxdemos/hello'
+    restart: unless-stopped
+    networks:
+      - shared-proxy-net
+
+networks:
+  shared-proxy-net:
+    external: true
