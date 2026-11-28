@@ -1,0 +1,16 @@
+global:
+  scrape_interval: 10s
+
+remote_write:
+  - url: ${GRAFANA_CLOUD_URL}
+    basic_auth:
+      username: ${GRAFANA_USERNAME}
+      password: ${GRAFANA_PASSWORD}
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+  - job_name: node
+    static_configs:
+      - targets: ["host.docker.internal:9100"]
